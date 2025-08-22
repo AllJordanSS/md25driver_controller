@@ -5,7 +5,7 @@
 #include <std_msgs/msg/bool.hpp>
 #include <sensor_msgs/msg/channel_float32.hpp>
 
-//! @note ROS lysa interfaces
+//! @note ROS MD25 interfaces
 #include "md25_controller/msg/md25_data.hpp"
 #include "md25_controller/msg/md25_encoders.hpp"
 

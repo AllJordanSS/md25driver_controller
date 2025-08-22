@@ -110,8 +110,8 @@ void TractionMotorControl::update()
 {
     if(!encoder_has_null and !control_has_null)
     {
-        reference_left_wheel_vel =  lysa_to_wheels_left(reference_linear_vel, reference_angular_vel);
-        reference_right_wheel_vel =  lysa_to_wheels_right(reference_linear_vel, reference_angular_vel);
+        reference_left_wheel_vel =  robot_to_wheels_left(reference_linear_vel, reference_angular_vel);
+        reference_right_wheel_vel =  robot_to_wheels_right(reference_linear_vel, reference_angular_vel);
 
         Ts = this->now().seconds() - time.seconds();
         time = this->now();
@@ -133,12 +133,12 @@ void TractionMotorControl::update()
     md25_cmd_pub->publish(voltageCommand);
 }
 
-float TractionMotorControl::lysa_to_wheels_left(float linear, float angular)
+float TractionMotorControl::robot_to_wheels_left(float linear, float angular)
 {
     return linear - (angular*wheels_separation/2);
 }
 
-float TractionMotorControl::lysa_to_wheels_right(float linear, float angular)
+float TractionMotorControl::robot_to_wheels_right(float linear, float angular)
 {
     return linear + (angular * wheels_separation/2);
 }

@@ -45,7 +45,7 @@ void Odometry::initParameters()
         kAngular = 40.0;
 
     dt = 0;
-    lysa_linear_vel = 0; lysa_angular_vel = 0;
+    robot_linear_vel = 0; robot_angular_vel = 0;
     delta_x = 0; delta_y = 0; delta_th = 0;
     pos_x = 0; pos_y = 0; pos_theta = 0;
     errorL = 0; errorA = 0;
@@ -77,9 +77,9 @@ void Odometry::update()
         current = this->now();
         dt = current.seconds() - time.seconds();
 
-        delta_x = lysa_linear_vel * cos(pos_theta) * dt;
-        delta_y = lysa_linear_vel * sin(pos_theta) * dt;
-        delta_th = lysa_angular_vel * dt;
+        delta_x = robot_linear_vel * cos(pos_theta) * dt;
+        delta_y = robot_linear_vel * sin(pos_theta) * dt;
+        delta_th = robot_angular_vel * dt;
 
         pos_x += delta_x;
         pos_y += delta_y;
@@ -107,12 +107,12 @@ void Odometry::update()
         odom_msg.pose.covariance.at(28) = 10000;
         odom_msg.pose.covariance.at(35) = 10000;
 
-        odom_msg.twist.twist.linear.x = lysa_linear_vel;
+        odom_msg.twist.twist.linear.x = robot_linear_vel;
         odom_msg.twist.twist.linear.y = 0;
         odom_msg.twist.twist.linear.z = 0;
         odom_msg.twist.twist.angular.x = 0;
         odom_msg.twist.twist.angular.y = 0;
-        odom_msg.twist.twist.angular.z = lysa_angular_vel;
+        odom_msg.twist.twist.angular.z = robot_angular_vel;
 
         // TODO verificação
         if (odom_msg.twist.twist.linear.x == 0 and odom_msg.twist.twist.angular.z == 0 and
@@ -142,12 +142,12 @@ void Odometry::update()
     }
 }
 
-float Odometry::get_lysa_linear_vel(float left_wheel_vel, float right_wheel_vel)
+float Odometry::get_robot_linear_vel(float left_wheel_vel, float right_wheel_vel)
 {
     return ((rpm_to_ms_const * left_wheel_vel) + (rpm_to_ms_const * right_wheel_vel)) / 2;
 }
 
-float Odometry::get_lysa_angular_vel(float left_wheel_vel, float right_wheel_vel)
+float Odometry::get_robot_angular_vel(float left_wheel_vel, float right_wheel_vel)
 {
     return ((rpm_to_ms_const * right_wheel_vel) - (rpm_to_ms_const * left_wheel_vel)) / wheels_separation;
 }
@@ -156,8 +156,8 @@ void Odometry::encodersCallback(const md25_controller::msg::Md25Encoders::Shared
 {
     if (encoder)
     {
-        lysa_linear_vel = get_lysa_linear_vel(encoder->left_vel_rpm, encoder->right_vel_rpm);
-        lysa_angular_vel = get_lysa_angular_vel(encoder->left_vel_rpm, encoder->right_vel_rpm);
+        robot_linear_vel = get_robot_linear_vel(encoder->left_vel_rpm, encoder->right_vel_rpm);
+        robot_angular_vel = get_robot_angular_vel(encoder->left_vel_rpm, encoder->right_vel_rpm);
         encoder_has_null = false;
     }
     else

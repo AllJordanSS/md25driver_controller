@@ -10,7 +10,7 @@
 //! @note ROS standard msg
 #include <nav_msgs/msg/odometry.hpp>
 
-//! @note ROS lysa interfaces
+//! @note ROS robot interfaces
 #include "md25_controller/msg/md25_encoders.hpp"
 
 class Odometry : public rclcpp::Node
@@ -40,7 +40,7 @@ private:
 
     //! @note Robot parameters
     float rpm_to_ms_const, wheel_radius, wheels_separation;
-    float lysa_linear_vel, lysa_angular_vel;
+    float robot_linear_vel, robot_angular_vel;
 
     //! @note Odometry parameters
     float dt;
@@ -69,10 +69,10 @@ public:
     void update();
 
     //! @note Function to get the linear velocity of the robot
-    float get_lysa_linear_vel(float left_wheel_vel, float right_quatwheel_vel);
+    float get_robot_linear_vel(float left_wheel_vel, float right_quatwheel_vel);
 
     //! @note Function to get the angular velocity of the robot
-    float get_lysa_angular_vel(float left_wheel_vel, float right_wheel_vel);
+    float get_robot_angular_vel(float left_wheel_vel, float right_wheel_vel);
 
     //! @note ROS callbacks
     void encodersCallback(const md25_controller::msg::Md25Encoders::SharedPtr encoder);

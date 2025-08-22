@@ -6,7 +6,7 @@
 #include <sensor_msgs/msg/channel_float32.hpp>
 #include <std_msgs/msg/int8.h> 
 
-//! @note ROS lysa interfaces
+//! @note ROS MD25 interfaces
 #include "md25_controller/msg/md25_encoders.hpp"
 
 //! @note PID class
@@ -32,7 +32,7 @@ private:
     //! @note Topic names 
     std::string encoders_topic, cmd_vel_topic, md25_cmd_topic;
 
-    //! @note Lysa parameters
+    //! @note Robot parameters
     float rpm_to_ms_const, wheel_radius, wheels_separation;
     
     //! @note Rate
@@ -65,8 +65,8 @@ public:
     void loadParameters();
 
     //! @note Convert body velocity to wheels velocity
-    float lysa_to_wheels_left(float linear, float angular);
-    float lysa_to_wheels_right(float linear, float angular);
+    float robot_to_wheels_left(float linear, float angular);
+    float robot_to_wheels_right(float linear, float angular);
 
     //! @note Initiate control
     void initPIDs();
